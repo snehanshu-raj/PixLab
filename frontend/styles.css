@@ -1,0 +1,101 @@
+
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  color: #111;
+  background: #fafafa;
+}
+
+header {
+  padding: 24px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+}
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; color: #444; }
+
+main {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.controls {
+  background: white;
+  padding: 16px;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.file-input label {
+  display: inline-block;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: center;
+}
+
+.actions button {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.03s ease, box-shadow 0.15s ease;
+}
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.grayscale, .bc {
+  display: grid;
+  gap: 8px;
+}
+
+.bc input[type="range"] {
+  width: 100%;
+}
+
+.canvases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.panel h2, .panel h3 { margin-top: 0; }
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #f0f0f0;
+}
+
+.rgb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.hidden { display: none; }
