@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Image Playground</title>
+  <title>PixLab</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header>
-    <h1>🖼️ Image Playground</h1>
+    <h1>PixLab</h1>
     <p>Upload an image and try RGB split, Negative, Grayscale, and Brightness/Contrast.</p>
   </header>
 
   <main>
     <section class="controls">
-      <div class="file-input">
+      <div class="file-input" id="fileDiv">
         <label for="file">Upload Image</label>
         <input type="file" id="file" accept="image/*"/>
       </div>
 
       <!-- 📊 Image Stats -->
       <div id="image-stats" class="hidden">
-        <h3>Image Stats</h3>
         <p id="stat-name"></p>
         <p id="stat-size"></p>
         <p id="stat-dimensions"></p>
@@ -60,12 +59,17 @@
     <section class="canvases">
       <div class="panel">
         <h2>Original</h2>
-        <img id="preview" alt="Original preview"/>
+        <img id="preview"/>
       </div>
 
       <div class="panel" id="result-panel">
         <h2>Result</h2>
-        <img id="result" alt="Result"/>
+        <!-- loading overlay -->
+        <img id="result"/>
+        <div class="result-wrapper" style="position: relative;">
+          <img id="result" class="image-box" />
+          <div id="result-loader" class="loader hidden"></div>
+        </div>
         <div id="rgb-grid" class="rgb-grid hidden">
           <div class="rgb-cell">
             <h3>R</h3>

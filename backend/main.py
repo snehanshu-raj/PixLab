@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image
 import io
 import base64
+import uvicorn
 
 app = FastAPI(title="Image Playground API")
 
@@ -93,3 +94,6 @@ async def transform(
         return JSONResponse({"error": "Unknown operation"}, status_code=400)
 
     return JSONResponse({"image": np_to_base64_img(out)})
+
+if __name__ == "__main__":
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
