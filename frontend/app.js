@@ -2,7 +2,7 @@ const $ = (sel) => document.querySelector(sel);
 
 const state = {
   file: null,
-  apiBase: "http://127.0.0.1:8000",
+  apiBase: "http://127.0.0.1:5000",
   debounceTimer: null,
 };
 
